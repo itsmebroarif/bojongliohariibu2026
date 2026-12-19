@@ -1,33 +1,46 @@
-/* 04 — Render bento galeri + video + lightbox (gambar selalu utuh / contain) */
+/* 04 — Galeri bento berpaginasi + filter kategori beranimasi + video + lightbox.
+   Hanya 12 kartu yang dirender per halaman (ringan di ponsel).
+   Gambar selalu utuh / contain di setiap kartu. */
 (function () {
   var data = window.GALLERY_DATA || [];
   var grid = document.getElementById("galleryGrid");
   var videoGrid = document.getElementById("videoGrid");
   var emptyEl = document.getElementById("galleryEmpty");
+  var paginationEl = document.getElementById("galleryPagination");
+  var infoEl = document.getElementById("galleryPageInfo");
   if (!grid) return;
 
-  function mediaHTML(item, eager) {
+  var PAGE_SIZE = 12;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var state = { filter: "all", page: 1 };
+
+  function filtered() {
+    return data.filter(function (item) {
+      return state.filter === "all" || item.type === state.filter || item.category === state.filter;
+    });
+  }
+
+  function mediaHTML(item) {
     var poster = item.type === "video" ? item.poster : item.src;
     return '<span class="media-fit d-block w-100 h-100" style="position:absolute;inset:0">' +
       '<img class="media-bg" src="' + poster + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
-      '<img class="media-fg" src="' + poster + '" alt="' + item.title + '"' +
-      (eager ? "" : ' loading="lazy" decoding="async"') + "></span>";
+      '<img class="media-fg" src="' + poster + '" alt="' + item.title + '" loading="lazy" decoding="async"></span>';
   }
   function stampHTML(item) {
     return "<small><i class='bi bi-camera me-1'></i>" + item.date + " • " + item.time +
       " WIB</small><strong>" + item.categoryLabel + "</strong>";
   }
 
-  data.forEach(function (item) {
+  function createCard(item) {
     var el = document.createElement("article");
-    el.className = "bento-item reveal";
+    el.className = "bento-item";
     el.tabIndex = 0;
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", "Buka " + item.title);
     el.dataset.type = item.type;
     el.dataset.category = item.category;
     el.dataset.id = item.id;
-    el.innerHTML = mediaHTML(item, item.id <= 2) +
+    el.innerHTML = mediaHTML(item) +
       '<span class="bento-type">' + (item.type === "video"
         ? '<i class="bi bi-play-circle-fill me-1"></i>Video'
         : '<i class="bi bi-image me-1"></i>Foto') + "</span>" +
@@ -35,8 +48,136 @@
       '<div class="bento-cap">' + stampHTML(item) + "</div>";
     function open() { window.openLightbox && window.openLightbox(item); }
     el.addEventListener("click", open);
-    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-    grid.appendChild(el);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    return el;
+  }
+
+  /* Animasi masuk berjenjang (stagger) untuk kartu halaman/kategori baru */
+  function animateIn(cards) {
+    if (reduced) return;
+    Array.prototype.forEach.call(cards, function (el, i) {
+      el.classList.add("page-enter");
+      el.style.transitionDelay = Math.min(i * 55, 440) + "ms";
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        Array.prototype.forEach.call(cards, function (el) { el.classList.add("in"); });
+      });
+    });
+  }
+
+  function pageButton(label, page, opts) {
+    opts = opts || {};
+    var li = document.createElement("li");
+    li.className = "page-item" + (opts.active ? " active" : "") + (opts.disabled ? " disabled" : "");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "page-link";
+    b.innerHTML = label;
+    if (opts.active) b.setAttribute("aria-current", "page");
+    if (opts.disabled) b.disabled = true;
+    if (opts.goto !== undefined && !opts.disabled) b.dataset.page = opts.goto;
+    b.setAttribute("aria-label", opts.aria || ("Ke halaman " + page));
+    li.appendChild(b);
+    return li;
+  }
+
+  function renderPagination(totalPages) {
+    if (!paginationEl) return;
+    paginationEl.innerHTML = "";
+    paginationEl.appendChild(pageButton('<i class="bi bi-chevron-left me-1"></i>Kembali', state.page - 1,
+      { disabled: state.page <= 1, goto: "prev", aria: "Halaman sebelumnya" }));
+    /* Jendela nomor halaman: semua jika <=7, selain itu 1 ... x-1 x x+1 ... terakhir */
+    var pages = [];
+    if (totalPages <= 7) {
+      for (var i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages = [1];
+      var lo = Math.max(2, state.page - 1), hi = Math.min(totalPages - 1, state.page + 1);
+      if (lo > 2) pages.push("…");
+      for (var j = lo; j <= hi; j++) pages.push(j);
+      if (hi < totalPages - 1) pages.push("…");
+      pages.push(totalPages);
+    }
+    pages.forEach(function (p) {
+      if (p === "…") {
+        var li = document.createElement("li");
+        li.className = "page-item";
+        li.innerHTML = '<span class="page-ellipsis">…</span>';
+        paginationEl.appendChild(li);
+      } else {
+        paginationEl.appendChild(pageButton(String(p), p,
+          { active: p === state.page, goto: p, aria: "Ke halaman " + p }));
+      }
+    });
+    paginationEl.appendChild(pageButton('Lanjut<i class="bi bi-chevron-right ms-1"></i>', state.page + 1,
+      { disabled: state.page >= totalPages, goto: "next", aria: "Halaman berikutnya" }));
+    paginationEl.style.display = totalPages > 1 ? "" : "none";
+  }
+
+  function renderPage(animate) {
+    var list = filtered();
+    var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    var start = (state.page - 1) * PAGE_SIZE;
+    var pageItems = list.slice(start, start + PAGE_SIZE);
+
+    grid.innerHTML = "";
+    pageItems.forEach(function (item) { grid.appendChild(createCard(item)); });
+
+    if (emptyEl) emptyEl.style.display = pageItems.length ? "none" : "block";
+    if (infoEl) {
+      infoEl.textContent = pageItems.length
+        ? "Menampilkan " + (start + 1) + "–" + (start + pageItems.length) + " dari " + list.length +
+          " dokumentasi • Halaman " + state.page + " dari " + totalPages
+        : "Tidak ada dokumentasi pada kategori ini";
+    }
+    renderPagination(totalPages);
+    if (animate) animateIn(grid.children);
+  }
+
+  function scrollToGallery() {
+    var sec = document.getElementById("galeri");
+    if (!sec) return;
+    var top = sec.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+  }
+
+  /* Filter kategori: grid lama memudar keluar, lalu halaman 1 masuk beranimasi */
+  var switchToken = 0;
+  document.querySelectorAll("[data-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      if (f === state.filter) return;
+      document.querySelectorAll("[data-filter]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      state.filter = f;
+      state.page = 1;
+      var token = ++switchToken;
+      if (reduced || !grid.children.length) { renderPage(true); return; }
+      grid.classList.add("leaving");
+      setTimeout(function () {
+        if (token !== switchToken) return; /* klik terbaru menang */
+        grid.classList.remove("leaving");
+        renderPage(true);
+      }, 180);
+    });
+  });
+
+  /* Paginasi (delegasi klik) */
+  if (paginationEl) paginationEl.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-page]") : null;
+    if (!btn || btn.disabled) return;
+    var val = btn.getAttribute("data-page");
+    if (val === "prev") state.page--;
+    else if (val === "next") state.page++;
+    else state.page = parseInt(val, 10) || 1;
+    renderPage(true);
+    scrollToGallery();
   });
 
   if (videoGrid) data.filter(function (i) { return i.type === "video"; }).forEach(function (item) {
@@ -62,22 +203,7 @@
     videoGrid.appendChild(col);
   });
 
-  /* Filter galeri */
-  document.querySelectorAll("[data-filter]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-filter]").forEach(function (b) { b.classList.toggle("active", b === btn); });
-      var f = btn.getAttribute("data-filter");
-      var visible = 0;
-      grid.querySelectorAll(".bento-item").forEach(function (el) {
-        var show = f === "all" || el.dataset.type === f || el.dataset.category === f;
-        el.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      if (emptyEl) emptyEl.style.display = visible ? "none" : "block";
-    });
-  });
-
-  /* Lightbox Bootstrap */
+  /* Lightbox Bootstrap — navigasi prev/next mengikuti hasil filter aktif */
   var modalEl = document.getElementById("lightboxModal");
   var lbMedia = document.getElementById("lightboxMedia");
   var lbTitle = document.getElementById("lightboxTitle");
@@ -97,20 +223,26 @@
     lbAsk.onclick = function () { window.askPhotoWhatsApp && window.askPhotoWhatsApp(item); };
   }
   window.openLightbox = function (item) {
-    if (!modalEl || !window.bootstrap) { window.open(item.type === "video" ? item.src : item.src, "_blank"); return; }
+    if (!modalEl || !window.bootstrap) { window.open(item.src, "_blank"); return; }
     show(item);
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
   };
   function step(dir) {
     if (!current) return;
-    var list = data.filter(function (i) { return i.type === (current.type === "video" && false ? "photo" : current.type); });
-    /* navigasi mengikuti jenis media yang sedang dibuka */
+    var list = filtered();
     var idx = list.findIndex(function (i) { return i.id === current.id; });
-    var next = list[(idx + dir + list.length) % list.length];
-    show(next);
+    if (idx === -1) {
+      list = data;
+      idx = list.findIndex(function (i) { return i.id === current.id; });
+    }
+    if (idx === -1 || !list.length) return;
+    show(list[(idx + dir + list.length) % list.length]);
   }
   var prevB = document.getElementById("lightboxPrev"), nextB = document.getElementById("lightboxNext");
   if (prevB) prevB.addEventListener("click", function () { step(-1); });
   if (nextB) nextB.addEventListener("click", function () { step(1); });
   if (modalEl) modalEl.addEventListener("hidden.bs.modal", function () { lbMedia.innerHTML = ""; current = null; });
+
+  /* Render awal: halaman 1 saja */
+  renderPage(true);
 })();

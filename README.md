@@ -9,7 +9,9 @@ Taruna Bojong Lio RW.028.
 - **Bootstrap 5 + Material Design** (bento grid, elevation, tonal button, chip)
 - **GSAP + ScrollTrigger** — animasi hero, kelopak bunga, reveal saat scroll,
   parallax, counter statistik
-- **Galeri Bento** — 68 foto + 19 video, filter kategori, lightbox.
+- **Galeri Bento berpaginasi** — 68 foto + 19 video, 12 per halaman,
+  filter kategori dengan animasi masuk berjenjang (ringan di ponsel), lightbox
+  yang menavigasi sesuai filter aktif.
   Gambar selalu **utuh (contain, tidak terpotong)** di setiap kartu,
   dilengkapi tanggal & jam pengambilan: "19 Desember 2026 • 10:02:28 WIB"
 - **Flipbook** — album yang bisa dibalik (klik / geser / tombol panah /

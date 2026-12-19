@@ -14,6 +14,18 @@
 .bento-type{position:absolute;top:.55rem;left:.55rem;z-index:2;background:rgba(255,255,255,.93);color:var(--primary-strong);border-radius:999px;padding:.2rem .6rem;font-size:.68rem;font-weight:800}
 .play-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:52px;height:52px;border-radius:50%;background:rgba(219,39,119,.92);color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:var(--shadow-2)}
 .gallery-empty{display:none}
+/* Animasi pergantian kategori/halaman: grid lama memudar, kartu baru masuk berjenjang */
+.bento{transition:opacity .18s ease,transform .18s ease}
+.bento.leaving{opacity:0;transform:translateY(10px) scale(.99);pointer-events:none}
+.bento-item.page-enter{opacity:0;transform:translateY(22px) scale(.98)}
+.bento-item.page-enter.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+/* Paginasi Material */
+.gallery-pagination{gap:.35rem;flex-wrap:wrap;justify-content:center}
+.gallery-pagination .page-item .page-link{border:1px solid var(--outline);background:#fff;color:var(--primary-strong);border-radius:999px!important;padding:.5rem .95rem;font-weight:700;box-shadow:var(--shadow-1)}
+.gallery-pagination .page-item.active .page-link{background:var(--grad-primary);border-color:transparent;color:#fff;box-shadow:var(--shadow-2)}
+.gallery-pagination .page-item.disabled .page-link{color:#b49aa9;background:var(--surface-2);box-shadow:none}
+.gallery-pagination .page-link:focus-visible{outline:3px solid var(--tertiary);outline-offset:2px;box-shadow:none}
+.gallery-pagination .page-ellipsis{padding:.5rem .2rem;color:var(--on-surface-variant);font-weight:700}
 @media(min-width:768px){
   .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:1rem}
   .bento-item:nth-child(4n+1){grid-row:span 2}
