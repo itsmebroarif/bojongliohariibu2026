@@ -1,0 +1,21 @@
+/* 03 — Navbar & Hero (mobile-first) */
+.md-nav{background:rgba(255,250,246,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--outline);box-shadow:0 4px 24px rgba(90,20,50,.06)}
+.md-nav .navbar-brand{font-weight:800;color:var(--primary-strong)}
+.md-nav .nav-link{font-weight:600;color:var(--on-surface-variant);border-radius:999px;padding:.45rem .9rem!important;margin:0 .1rem}
+.md-nav .nav-link:hover,.md-nav .nav-link.active{background:var(--primary-container);color:var(--primary-strong)}
+.hero{position:relative;padding:2.2rem 0 3.5rem;background:var(--grad-soft);overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.hero::before{width:340px;height:340px;background:#fbcfe8;top:-120px;right:-80px}
+.hero::after{width:260px;height:260px;background:#bbf7d0;bottom:-120px;left:-70px}
+.hero-title{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero-title .font-display{font-weight:700;font-style:italic}
+.hero-img-wrap{border-radius:var(--radius-lg);box-shadow:var(--shadow-3);overflow:hidden;border:6px solid #fff;aspect-ratio:4/5}
+@media(min-width:768px){.hero-img-wrap{aspect-ratio:4/3}}
+.hero-badge{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);border-radius:1rem;padding:.65rem .9rem;box-shadow:var(--shadow-2);font-size:.82rem;max-width:calc(100% - 2rem)}
+.stat-tile{background:#fff;border:1px solid var(--outline);border-radius:1.1rem;padding:.85rem;text-align:center;box-shadow:var(--shadow-1)}
+.stat-tile b{font-size:1.35rem;color:var(--primary);display:block;line-height:1}
+.stat-tile span{font-size:.75rem;color:var(--on-surface-variant);font-weight:600}
+.petal{position:absolute;top:-30px;width:14px;height:18px;background:#f9a8d4;border-radius:80% 0 80% 0;opacity:.75;pointer-events:none;z-index:1}
+.marquee-wrap{background:var(--primary-strong);color:#fff;overflow:hidden;padding:.7rem 0}
+.marquee{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:marquee 28s linear infinite;font-weight:600;font-size:.92rem}
+@keyframes marquee{to{transform:translateX(-50%)}}

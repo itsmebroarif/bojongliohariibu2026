@@ -1,0 +1,20 @@
+/* 06 — Form WA, Donasi, FAB, Footer, Lightbox */
+.wa-form{background:#fff;border:1px solid var(--outline);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);padding:1.4rem}
+.wa-form .form-control,.wa-form .form-select{border-radius:.9rem;border:1.5px solid var(--outline);padding:.75rem 1rem;background:var(--surface)}
+.wa-form .form-control:focus,.wa-form .form-select:focus{border-color:var(--primary);box-shadow:0 0 0 .25rem rgba(219,39,119,.15)}
+.template-chip{border:1px solid var(--outline);background:var(--surface-2);border-radius:999px;padding:.42rem .85rem;font-size:.82rem;font-weight:700;color:var(--primary-strong)}
+.template-chip:hover{background:var(--primary-container)}
+.donate-card{background:var(--grad-primary);border-radius:var(--radius-lg);color:#fff;box-shadow:var(--shadow-3);overflow:hidden;position:relative}
+.donate-card::after{content:"♥";position:absolute;right:-1rem;top:-2.2rem;font-size:10rem;opacity:.14;line-height:1}
+.btn-donate{background:#fff;color:var(--primary-strong);padding:.8rem 1.6rem;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.btn-donate:hover{background:#fff7ed;color:var(--primary-strong)}
+.fab-stack{position:fixed;right:.9rem;bottom:.9rem;z-index:1080;display:flex;flex-direction:column;gap:.6rem}
+.fab{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.45rem;color:#fff;text-decoration:none;box-shadow:var(--shadow-3)}
+.fab-wa{background:var(--wa)} .fab-donate{background:var(--grad-primary)}
+.fab:hover{color:#fff;transform:translateY(-2px)}
+.footer{background:#250b18;color:#f5d7e6}
+.footer a{color:#fbcfe8;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.lightbox-media{max-height:72vh;background:#16050e;border-radius:1rem;overflow:hidden}
+.lightbox-media img,.lightbox-media video{width:100%;height:72vh;object-fit:contain;display:block;background:#000}
+@media(max-width:575px){.fab{width:52px;height:52px}}

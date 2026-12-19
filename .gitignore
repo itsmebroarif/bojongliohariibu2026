@@ -1,0 +1,14 @@
+# Folder sistem Windows (drive root) — jangan ikut repo
+$RECYCLE.BIN/
+System Volume Information/
+
+# Video asli 3,7 GB total: GitHub menolak file >100 MB/file
+# (VID_20261219_125231.mp4 saja 2,4 GB). Video tetap ada lokal di vid/
+# dan tampil di website saat dibuka lokal. Untuk publikasi online,
+# kompres dulu ke <20 MB/video atau host di Drive/YouTube, lalu
+# sesuaikan "src" pada js/02-data.js.
+vid/*.mp4
+
+*.log
+.DS_Store
+node_modules/

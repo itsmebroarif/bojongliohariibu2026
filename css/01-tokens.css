@@ -1,0 +1,18 @@
+/* 01 — Material Design tokens (di atas Bootstrap 5) */
+:root{
+  --primary:#9d174d; --primary-strong:#7f123e; --on-primary:#fff;
+  --primary-container:#fce7f1; --secondary:#2e7d4f; --secondary-container:#d9f2e3;
+  --tertiary:#b45309; --tertiary-container:#fef3c7;
+  --surface:#fffaf6; --surface-2:#fff1e8; --surface-card:#ffffff;
+  --on-surface:#2b1722; --on-surface-variant:#6f5966; --outline:#ead3dd;
+  --wa:#128c4b; --wa-container:#dcf8e8;
+  --grad-primary:linear-gradient(120deg,#9d174d,#db2777 55%,#f59e0b);
+  --grad-soft:linear-gradient(135deg,#fce7f1,#fff1e8 55%,#ecfdf5);
+  --shadow-1:0 1px 2px rgba(90,20,50,.08),0 4px 16px rgba(90,20,50,.07);
+  --shadow-2:0 8px 32px rgba(127,18,62,.18);
+  --shadow-3:0 20px 60px rgba(127,18,62,.28);
+  --radius:1.5rem; --radius-lg:2rem;
+  --bs-primary:#9d174d; --bs-primary-rgb:157,23,77;
+  --bs-body-font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  --bs-body-color:#2b1722; --bs-body-bg:#fffaf6;
+}
