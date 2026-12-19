@@ -57,11 +57,17 @@ npx serve .
 
 Butuh koneksi internet untuk CDN (Bootstrap, GSAP, Google Fonts).
 
-## Catatan video & GitHub
+## Catatan video & GitHub Release
 
-Folder `vid/` berukuran **3,7 GB** (terbesar 2,4 GB) sehingga **tidak ikut
-push** — GitHub menolak file > 100 MB/file dan kuota LFS gratis hanya 1 GB.
-Lihat `.gitignore`. Website tetap berfungsi penuh saat dibuka lokal.
-Untuk mempublikasikan video secara online: kompres video (mis. target
-< 20 MB/file), unggah lagi, lalu sesuaikan `src` di `js/02-data.js`;
-atau host di Google Drive/YouTube dan arahkan `src` ke URL tersebut.
+GitHub memblokir push file >100 MB/file, jadi 19 video (total asli 3,7 GB)
+disimpan sebagai **aset GitHub Release `video-v1`**:
+https://github.com/itsmebroarif/bojongliohariibu2026/releases/tag/video-v1
+
+- 18 video asli diunggah tanpa kompres.
+- `VID_20261219_125231.mp4` asli (2.447 MB, 1440p) melebihi batas aset
+  Release 2 GiB, sehingga versi 1080p (±188 MB, durasi sama) yang diunggah
+  dengan nama file yang sama; file asli tetap aman di komputer tim.
+- Website memutar video langsung dari URL aset Release (butuh internet
+  untuk video; foto tetap lokal dari folder `img/`).
+- Folder `vid/` lokal diabaikan git (`.gitignore`) agar tidak ter-push
+  sebagai file git biasa.

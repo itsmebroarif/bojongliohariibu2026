@@ -1,4 +1,5 @@
-/* Otomatis dibuat dari nama file IMG_/VID_YYYYMMDD_HHMMSS — timestamp dibaca dari nama file */
+/* Data galeri: timestamp dibaca dari nama file IMG_/VID_YYYYMMDD_HHMMSS.
+   Video diputar dari aset GitHub Release 'video-v1' (repo ini). */
 window.GALLERY_DATA = [
  {
   "type": "photo",
@@ -197,7 +198,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101347.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101347.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101347.mp4",
   "date": "19 Desember 2026",
@@ -213,7 +214,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101434.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101434.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101434.mp4",
   "date": "19 Desember 2026",
@@ -229,7 +230,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101521.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101521.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101521.mp4",
   "date": "19 Desember 2026",
@@ -245,7 +246,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101642.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101642.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101642.mp4",
   "date": "19 Desember 2026",
@@ -261,7 +262,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101715.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101715.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101715.mp4",
   "date": "19 Desember 2026",
@@ -277,7 +278,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101817.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101817.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101817.mp4",
   "date": "19 Desember 2026",
@@ -293,7 +294,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_101853.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_101853.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_101853.mp4",
   "date": "19 Desember 2026",
@@ -309,7 +310,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102020.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102020.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_102020.mp4",
   "date": "19 Desember 2026",
@@ -325,7 +326,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102056.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102056.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_102056.mp4",
   "date": "19 Desember 2026",
@@ -341,7 +342,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102136.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102136.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_102136.mp4",
   "date": "19 Desember 2026",
@@ -357,7 +358,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102220.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102220.mp4",
   "poster": "img/IMG_20261219_101228_067.jpg",
   "file": "VID_20261219_102220.mp4",
   "date": "19 Desember 2026",
@@ -373,7 +374,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102314.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102314.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102314.mp4",
   "date": "19 Desember 2026",
@@ -389,7 +390,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102352.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102352.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102352.mp4",
   "date": "19 Desember 2026",
@@ -405,7 +406,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102433.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102433.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102433.mp4",
   "date": "19 Desember 2026",
@@ -421,7 +422,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102525.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102525.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102525.mp4",
   "date": "19 Desember 2026",
@@ -437,7 +438,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102604.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102604.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102604.mp4",
   "date": "19 Desember 2026",
@@ -453,7 +454,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102638.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102638.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102638.mp4",
   "date": "19 Desember 2026",
@@ -469,7 +470,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_102723.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_102723.mp4",
   "poster": "img/IMG_20261219_103235_993.jpg",
   "file": "VID_20261219_102723.mp4",
   "date": "19 Desember 2026",
@@ -1310,7 +1311,7 @@ window.GALLERY_DATA = [
  },
  {
   "type": "video",
-  "src": "vid/VID_20261219_125231.mp4",
+  "src": "https://github.com/itsmebroarif/bojongliohariibu2026/releases/download/video-v1/VID_20261219_125231.mp4",
   "poster": "img/IMG_20261219_124524_237.jpg",
   "file": "VID_20261219_125231.mp4",
   "date": "19 Desember 2026",
